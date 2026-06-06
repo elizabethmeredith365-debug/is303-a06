@@ -1,0 +1,99 @@
+{
+  "assignment": "A06",
+  "description": "Data at Scale (Data Pipeline)",
+  "total_points": 80,
+  "problem_naming": {
+    "Retail Sales": ["retail_analysis.py", "retail_sales.py", "retail.py", "sales_analysis.py", "sales.py"],
+    "Student Performance": ["student_analysis.py", "student_performance.py", "student.py", "students.py", "performance.py"],
+    "Weather Data": ["weather_analysis.py", "weather_data.py", "weather.py", "climate.py", "temperature.py"],
+    "Employee Survey": ["employee_analysis.py", "employee_survey.py", "employee.py", "employees.py", "survey.py", "hr_analysis.py"],
+    "Fitness Tracker": ["fitness_analysis.py", "fitness_tracker.py", "fitness.py", "workout_analysis.py", "workout.py"],
+    "Movie Ratings": ["movie_analysis.py", "movie_ratings.py", "movie.py", "movies.py", "ratings.py"]
+  },
+  "content_checks": [
+    {
+      "field": "I/P/O comment block",
+      "regexes": ["'''[\\s\\S]*inputs[\\s\\S]*processes[\\s\\S]*outputs[\\s\\S]*'''", "\"\"\"[\\s\\S]*inputs[\\s\\S]*processes[\\s\\S]*outputs[\\s\\S]*\"\"\""],
+      "points": 3
+    },
+    {
+      "field": "Pandas import",
+      "regexes": ["import\\s+pandas", "from\\s+pandas\\s+import"],
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "No Pandas import found. This assignment requires 'import pandas as pd'."
+    },
+    {
+      "field": "Data loading (read_csv or read_excel)",
+      "regexes": ["read_csv\\s*\\(", "read_excel\\s*\\("],
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "No pd.read_csv() or pd.read_excel() found. You need to load data from a file."
+    },
+    {
+      "field": "Data cleaning (dropna, fillna, to_datetime, to_numeric, or str methods)",
+      "regexes": ["\\.dropna\\s*\\(", "\\.fillna\\s*\\(", "to_datetime\\s*\\(", "to_numeric\\s*\\(", "\\.str\\.(title|lower|upper|strip|replace)\\s*\\("],
+      "min_count": 2,
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "Fewer than 2 data cleaning operations found. This assignment requires at least 2 (e.g., dropna, fillna, to_datetime, to_numeric, str.title)."
+    },
+    {
+      "field": "Assert statements (need 2+)",
+      "regexes": ["\\bassert\\s+"],
+      "min_count": 2,
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "Fewer than 2 assert statements found. Include at least 2 asserts after cleaning to validate data quality."
+    },
+    {
+      "field": "groupby usage",
+      "regexes": ["\\.groupby\\s*\\("],
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "No .groupby() found. This assignment requires at least one groupby with aggregation."
+    },
+    {
+      "field": "matplotlib import",
+      "regexes": ["import\\s+matplotlib", "from\\s+matplotlib"],
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "No matplotlib import found. This assignment requires at least one chart."
+    },
+    {
+      "field": "savefig (chart saved to file)",
+      "regexes": ["savefig\\s*\\("],
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "No plt.savefig() found. You must save your chart(s) to a file."
+    },
+    {
+      "field": "Function or class organization (need 3+ def or class)",
+      "regexes": ["\\bdef\\s+\\w+\\s*\\(", "\\bclass\\s+\\w+"],
+      "min_count": 3,
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "Fewer than 3 function definitions (or class with methods) found. Organize your pipeline into at least 3 functions."
+    },
+    {
+      "field": "Chart has title",
+      "regexes": ["\\.title\\s*\\(", "set_title\\s*\\("],
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "No chart title found. Add plt.title() or ax.set_title() to your chart."
+    },
+    {
+      "field": "Chart has axis labels",
+      "regexes": ["\\.xlabel\\s*\\(", "\\.ylabel\\s*\\(", "set_xlabel\\s*\\(", "set_ylabel\\s*\\("],
+      "min_count": 2,
+      "points": 0,
+      "warn_only": true,
+      "warn_message": "Fewer than 2 axis labels found. Add plt.xlabel() and plt.ylabel() to your chart."
+    }
+  ],
+  "run_check": {
+    "points": 8,
+    "timeout": 30,
+    "description": "Runs the program and checks that it produces output without crashing. Requires the CSV data file to be in the same folder."
+  }
+}
